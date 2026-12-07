@@ -54,10 +54,10 @@ button{color:inherit}
 }
 .palette-btn:hover{background:var(--accent);color:#090909;border-color:#fff;transform:translateY(-2px)}
 
-/* TARJETA DE SHIROU (Ruta local: assets/shirou.png) */
+/* TARJETA DE SHIROU */
 .logo-card{
   position:absolute;z-index:12;left:69%;top:18%;width:24%;height:28%;
-  display:block;overflow:hidden;text-decoration:none;background:#111;
+  display:block;overflow:hidden;background:#111;
   border:1px solid rgba(255,255,255,.9);border-radius:17px;
   transform:rotate(-3deg);box-shadow:0 12px 28px #0009,0 0 18px color-mix(in srgb,var(--accent) 24%,transparent);
   transition:transform .35s ease,box-shadow .35s ease
@@ -66,8 +66,13 @@ button{color:inherit}
 .card-img-wrap img{width:100%;height:100%;object-fit:cover;object-position:center;transition:filter .4s ease,transform .5s ease}
 .logo-card:hover{transform:rotate(0) translateY(-4px);box-shadow:0 16px 35px #000b,0 0 22px var(--accent)}
 .logo-card:hover img{filter:grayscale(1) contrast(1.1);transform:scale(1.05)}
-.card-tag{position:absolute;right:8px;bottom:8px;padding:4px 10px;border:1px solid #fff;
-  border-radius:20px;background:#080808d9;color:#fff;font-size:9px;letter-spacing:1.5px}
+.signature{
+  position:absolute;z-index:15;left:50%;bottom:2.2%;transform:translateX(-50%) rotate(-2deg);
+  font-family:"Permanent Marker",cursive;font-size:clamp(10px,1.15vw,14px);
+  letter-spacing:1.5px;color:rgba(255,255,255,.68);text-shadow:0 2px 8px #000;
+  pointer-events:none;user-select:none
+}
+.signature span{color:var(--accent-light);font-family:Outfit,sans-serif;font-size:.75em;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-right:4px}
 
 .soft-light{position:absolute;z-index:1;inset:0;pointer-events:none;
   background:radial-gradient(ellipse at 66% 38%,color-mix(in srgb,var(--accent-light) 23%,transparent),transparent 37%),
@@ -88,14 +93,19 @@ button{color:inherit}
 }
 .outline-title span{display:inline-block;color:transparent;-webkit-text-stroke:1px #fff;margin-left:4px}
 
-/* PERSONAJE PRINCIPAL (Ruta local: assets/personaje.png) */
+/* PERSONAJE PRINCIPAL */
 .main-character{
   position:absolute;z-index:8;width:82%;height:112%;right:2%;top:-2%;
   display:flex;align-items:flex-end;justify-content:center;pointer-events:none
 }
 .main-character img{width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(-14px 11px 20px #000b) drop-shadow(0 0 16px color-mix(in srgb,var(--accent) 25%,transparent))}
 
-.description{position:absolute;z-index:10;left:5%;top:26%;width:34%;font-family:"Permanent Marker",cursive;font-size:clamp(8px,1.1vw,13px);line-height:1.35;color:#f7f3f1;transform:rotate(-2deg);text-shadow:2px 3px 6px #000}
+/* DESCRIPCIÓN AJUSTADA UN POCO MÁS ARRIBA (top: 45%) */
+.description{
+  position:absolute;z-index:10;left:5%;top:45%;width:32%;
+  font-family:"Permanent Marker",cursive;font-size:clamp(8px,1.1vw,13px);
+  line-height:1.35;color:#f7f3f1;transform:rotate(-2deg);text-shadow:2px 3px 6px #000
+}
 .description span{color:var(--accent-light)}
 
 .music-player{
@@ -137,14 +147,15 @@ button{color:inherit}
  .palette-btn{padding:5px 8px}.logo-card{left:4%;top:18%;width:25%;height:24%}
  .outline-title{left:4%;top:8%;width:90%;text-align:center}
  .main-character{width:70%;right:4%;height:95%}
- .music-player{left:4%;top:74%;width:34%;min-width:0;padding:7px}
+ .description{top:50%}
+ .music-player{left:4%;top:70%;width:34%;min-width:0;padding:7px}
  .name{left:8%;top:86%;font-size:clamp(24px,7vw,45px)}
  .tag-pill{right:5%;bottom:12%;min-width:0;padding:12px}
  .heart-button{width:35px;font-size:16px}
 }
 @media(max-width:420px){
  .logo-card{width:27%;height:22%}
- .music-player{width:39%;left:4%;top:75%}.volume-row{width:36px}
+ .music-player{width:39%;left:4%;top:71%}.volume-row{width:36px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
@@ -159,19 +170,16 @@ button{color:inherit}
 
   <button class="palette-btn" id="paletteBtn">✦ <span id="themeName">Uva Nocturna</span></button>
 
-  <!-- IMAGEN SHIROU LOCAL -->
-  <a class="logo-card" href="https://xat.me/xShirou" target="_blank" rel="noopener" title="Shirou">
+  <div class="logo-card" title="Shirou">
    <div class="card-img-wrap"><img src="assets/shirou.png" alt="Shirou"></div>
-   <span class="card-tag">shirou</span>
-  </a>
+  </div>
 
-  <div class="outline-title">SOME <span>MEMORIES</span></div>
+  <div class="outline-title">Saeroyi <span>(1409430936)</span></div>
 
   <div class="description">Kadang aku guman, karo komunitas kie, ana drama kie lah, ana drama kue.
    <span>Jan, ana unit elit lah, unit kompe anime lah, boro-boro aku mlebu...</span>
   </div>
 
-  <!-- IMAGEN PRINCIPAL LOCAL -->
   <div class="main-character">
    <img src="assets/personaje.png" alt="Personaje principal">
   </div>
@@ -180,7 +188,7 @@ button{color:inherit}
    <div class="music-header">
     <div class="music-label">♫ SOUNDTRACK</div>
    </div>
-   <div class="track-name" id="trackName">Lovely Runner · Track 01</div>
+   <div class="track-name" id="trackName">Sudden Shower</div>
    <div class="music-controls">
     <button id="prevBtn" aria-label="Canción anterior">⏮</button>
     <button id="playBtn" class="play-btn" aria-label="Reproducir">▶</button>
@@ -198,6 +206,7 @@ button{color:inherit}
 
   <div class="tag-pill">#LOVELY4YOU <button id="removeTag" aria-label="Quitar etiqueta">×</button></div>
   <div class="find-tags">FIND MORE TAGS ›</div>
+  <div class="signature"><span>by</span> shirou</div>
 
   <div class="vignette"></div><div class="grain"></div>
  </main>
@@ -221,9 +230,9 @@ document.getElementById("likeBtn").addEventListener("click",e=>{e.currentTarget.
 document.getElementById("removeTag").addEventListener("click",()=>document.querySelector(".tag-pill").style.display="none");
 
 const tracks=[
- {name:"Lovely Runner · Track 01",src:"assets/0.mp3"},
- {name:"Lovely Runner · Track 02",src:"assets/1.mp3"},
- {name:"Lovely Runner · Track 03",src:"assets/2.mp3"}
+ {name:"Sudden Shower",src:"assets/0.mp3"},
+ {name:"Moth To A Flame",src:"assets/1.mp3"},
+ {name:"JISOO - Your Love",src:"assets/2.mp3"}
 ];
 const audio=document.getElementById("audio"),playBtn=document.getElementById("playBtn");
 const progress=document.getElementById("progress"),volume=document.getElementById("volume");
